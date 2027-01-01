@@ -24,18 +24,38 @@
                 }
             }
 
+            
             for (int i = 0; i < teams.Length; i++)
             {
                 int totalScore = 0;
+                int highestScore = 0;
+                int counter = 0;
                 Console.WriteLine($"Team {i + 1} Stats:");
 
                 for (int j = 0; j < teams[i].Length; j++)
                 {
                     totalScore += teams[i][j];
+                    if(teams[i][j] > highestScore)
+                    {
+                        highestScore = teams[i][j];
+                    }
+                    if(teams[i][j] >= 50)
+                    {
+                        counter++;
+                    }
                 }
                 Console.WriteLine($"Total Score: {totalScore}");
                 double averageScore = (double)totalScore / teams[i].Length;
                 Console.WriteLine($"Average Score: {averageScore}");
+                string message = averageScore switch
+                {
+                    >= 80 => "Strong",
+                    >= 60 => "Good",
+                    _ => "Needs Improvement"
+                };
+                Console.WriteLine($"Team {i + 1} Performance: {message}");
+                Console.WriteLine($"Team {i + 1} Highest Score: {highestScore}");
+                Console.WriteLine($"Number of players with score >= 50: {counter}");
             }
         }
     }
